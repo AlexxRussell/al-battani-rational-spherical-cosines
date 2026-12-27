@@ -1,0 +1,147 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=28mm,bottom=27mm,headheight=16pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{172F46}
+\definecolor{accent}{HTML}{00655B}
+\hypersetup{pdftitle={Rational angles in the spherical law of cosines},
+ pdfauthor={Alexander J. D. Russell},colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Alexander J. D. Russell}
+\fancyhead[R]{\small\color{accent}Spherical geometry\enspace/\enspace II.1}
+\fancyfoot[L]{\footnotesize\color{ink}27 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 0.6pt minus 0.5pt}
+\newcommand{\head}[1]{\par\addvspace{7pt}{\color{ink}\Large\bfseries #1\par}\nobreak}
+\newcommand{\subhead}[1]{\par\addvspace{5pt}{\color{accent}\bfseries #1\par}\nobreak}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\dg}{^{\circ}}
+\newcommand{\lit}[2]{\href{#1}{\textit{#2}}}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\linespread{1.08}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{1.5ex}{.4ex}{\small\bfseries\color{accent}}}
+\makeatother
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{ink}Rational angles in the spherical law of cosines\par}
+\smallskip
+Alexander J. D. Russell\qquad
+{\small\href{https://orcid.org/0009-0005-1759-4460}{ORCID 0009-0005-1759-4460}}
+\medskip
+
+Two points on the unit sphere have signed latitudes $b,c$, longitude difference $L$ and angular distance $d$. If all four quantities are rational multiples of $\pi$, then either a point lies on the equator or the longitude difference is a right angle. Removing two elementary families leaves exactly twelve ordered solutions. The proof uses the finite orbit of $2\cos\theta$ under $x\mapsto x^2-2$ to obtain a divisibility obstruction at $2$.
+
+\head{1\quad Classification}
+Call an angle rational if it belongs to $\pi\Q$. Throughout, assume
+\[
+ b,c,L,d\in\pi\Q,\qquad -\tfrac{\pi}{2}<b,c<\tfrac{\pi}{2},\qquad 0<L,d<\pi .
+\]
+\textbf{Theorem.} The equation
+\begin{equation}\label{law}
+ \cos d = \sin b\sin c + \cos b\cos c\cos L
+\end{equation}
+holds precisely in the two families
+\[
+ b=c=0,\quad d=L
+ \qquad\text{or}\qquad
+ bc=0,\quad L=d=\tfrac{\pi}{2},
+\]
+and in the four rows below. Entries are in degrees. In each row $h$ takes either value $45\dg$ or $-45\dg$. The order of the two latitudes matters.
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular*}{.88\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\textbf{Latitudes $(b,c)$} & \textbf{Longitude $L$} & \textbf{Distance $d$} & \textbf{Count}\\
+\midrule
+$(0,h)$ or $(h,0)$ & $45\dg$ & $60\dg$ & 4\\
+$(0,h)$ or $(h,0)$ & $135\dg$ & $120\dg$ & 4\\
+$(h,h)$ & $90\dg$ & $60\dg$ & 2\\
+$(h,-h)$ & $90\dg$ & $120\dg$ & 2\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\subhead{Relation to the question}
+This answers the modern question in \emph{Forgotten open questions II}~\cite{editors}, prompted by an example of al-Batt\=an\={\i}. In the triangle with the north pole as its third vertex, the sides are $\pi/2-b$, $\pi/2-c$ and $d$, and the angle at the pole is $L$. Thus the data specify three rational sides and one rational angle.
+
+The two-factor cases reduce by complements and supplements to the known classification for right spherical triangles~\cite{smith}. We give an independent argument for these cases as well.
+
+A related problem~\cite{wang} requires the area to be a rational multiple of $\pi$. That condition would discard, for example, the solution $b=c=\pi/4$, $L=\pi/2$, $d=\pi/3$. The cosine law gives $\cos\alpha=1/\sqrt3$ for either base angle. The spherical excess $E=2\alpha-\pi/2$ satisfies $\sin E=-\cos(2\alpha)=1/3$, so $2\cos(2E)=14/9$. If $E$ were rational in our sense, this last number would be an algebraic integer, which is impossible.
+\newpage
+\head{2\quad A divisibility lemma from angle doubling}
+
+Let $R$ be the ring of real algebraic integers. It is a domain, and $1\notin 2R$ since a rational algebraic integer belongs to $\Z$. For each rational angle $\theta$ put
+\[
+ C(\theta)=2\cos\theta,\qquad S(\theta)=2\sin\theta.
+\]
+Both belong to $R$. Indeed, $\zeta=\exp(i\theta)$ and $i$ are roots of unity, and the two expressions are $\zeta+\zeta^{-1}$ and $-i(\zeta-\zeta^{-1})$, respectively.
+
+For $t\in R$, write $\Pp(t)$ if there exist $u,a\in R$ satisfying
+\begin{equation}\label{witness}
+ tu=2a,\qquad a\equiv 1\pmod{2R}.
+\end{equation}
+This means that some multiple of $t$ is congruent to $2$ modulo $4R$. We will use three simple rules.
+\begin{enumerate}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\item $\Pp(t^2)$ implies $\Pp(t)$, by absorbing a factor $t$ into $u$.
+\item $\Pp((t-2)^2)$ implies $\Pp(t^2)$, since $t^2-(t-2)^2=4(t-1)$.
+\item If $\Pp(t_1),\Pp(t_2),\Pp(t_3)$ hold, then $t_1t_2t_3\notin16R$. Otherwise multiplication by the three witnesses $u_j$ gives $8a_1a_2a_3\in16R$. Cancelling $8$ gives $a_1a_2a_3\in2R$, whereas this product is $1$ modulo $2R$.
+\end{enumerate}
+
+\textbf{Doubling lemma.} Let $\theta$ be rational with $\sin\theta\cos\theta\ne0$. If $x=C(\theta)$, then $\Pp(x^2)$ holds. If also $x^2\ne2$, then $\Pp(x^4)$ holds.
+
+\textit{Proof.} The sequence $x_j=C(2^j\theta)$ satisfies $x_{j+1}=x_j^2-2$. It takes finitely many values, since for $\theta=\pi m/n$ with $m\in\Z$ and $n$ a positive integer, only the residue of $2^jm$ modulo $2n$ matters. Choose $i<k$ with $x_i=x_k$.
+
+If $x_i\ne2$, iterating $x_{j+1}-2=(x_j-2)(x_j+2)$ and cancelling $x_i-2$ gives
+\[
+ \prod_{j=i}^{k-1}(x_j+2)=1.
+\]
+Consequently $x_i+2$ has an inverse $w$ in $R$. Since $x_i w=1-2w$, we have $x_i^2\cdot 2w^2=2(1-2w)^2$, proving $\Pp(x_i^2)$.
+
+Now descend from $i$ to $0$ with the alternative $\Pp(x_j^2)$ or $x_j\in\{0,2,-2\}$. This includes the case $x_i=2$. Write $v=x_j$ and $y=x_{j+1}=v^2-2$. If $\Pp(y^2)$ holds, rule 2 gives $\Pp(v^4)$ and rule 1 gives $\Pp(v^2)$. If $y=0$ then $v^2=2$, which gives $\Pp(v^2)$ directly. If $y=2$ then $v=\pm2$, and if $y=-2$ then $v=0$. The hypotheses exclude all three exceptional values at $j=0$.
+
+Finally, if $x^2\ne2$ then $2\theta$ has nonzero sine and cosine. Applying the first assertion to $2\theta$ yields $\Pp((x^2-2)^2)$, so rule 2 proves $\Pp(x^4)$.\hfill$\square$
+\newpage
+\head{3\quad Proof of the classification}
+\subhead{Two nonzero latitudes and a longitude difference other than a right angle}
+Suppose $bc\ne0$ and $L\ne\pi/2$. Each of $b,c,L$ has nonzero sine and cosine. Put
+\[
+ x=C(b),\quad y=C(c),\quad z=C(L),\quad s=S(b),\quad t=S(c),\quad D=C(d).
+\]
+Multiplying \eqref{law} by $8$ gives $xyz=4D-2st$. The doubling lemma yields witnesses
+\[
+ x^2u=2a,\qquad y^2v=2e,\qquad z^2w=2f,\qquad a,e,f\equiv 1\pmod{2R}.
+\]
+Since $s^2+x^2=t^2+y^2=4$, we have $s^2u=2(2u-a)$ and $t^2v=2(2v-e)$. Hence
+\begin{align*}
+ 8aef=(xyz)^2uvw
+ &=16(D^2-Dst)uvw+4(s^2u)(t^2v)w\\
+ &=16\big[(D^2-Dst)uvw+(2u-a)(2v-e)w\big].
+\end{align*}
+This forces $aef\in2R$, a contradiction. The argument also covers $D=0$.
+
+\subhead{Products of two factors}
+If $\cos d=\cos\theta\cos\phi$ for rational angles $\theta,\phi$ with nonzero sines and cosines, set $X=C(\theta)$ and $Y=C(\phi)$. Then $XY=2D$. If $X^2\ne2$, the lemma gives $\Pp(X^4)$ and $\Pp(Y^2)$. Rule 3 applied to $X^4,Y^2,Y^2$ contradicts $(XY)^4=16D^4$. By symmetry $X^2=Y^2=2$. For a product of sines, use complementary angles instead.
+
+If both latitudes vanish, then $d=L$. If a latitude vanishes and $L=\pi/2$, then $d=\pi/2$. In each case cosine is injective on $(0,\pi)$.
+
+With exactly one zero latitude and $L\ne\pi/2$, the other latitude $h$ satisfies $\cos d=\cos h\cos L$. Thus $\cos^2 h=\cos^2 L=1/2$, giving $h=\pm\pi/4$ and $L=\pi/4$ or $3\pi/4$. The products are $1/2$ and $-1/2$, respectively.
+
+With $bc\ne0$ and $L=\pi/2$, we have $\cos d=\sin b\sin c$. Both squared sines equal $1/2$, so $b,c=\pm\pi/4$ independently. Equal signs give $d=\pi/3$, opposite signs $d=2\pi/3$. Conversely each row gives the required signed half on substitution, and the two elementary families satisfy \eqref{law} directly. The disjoint rows give $4+4+2+2=12$.\hfill$\square$
+
+{\footnotesize
+\section*{Acknowledgements and Use of Automated Tools}
+I set the scope and verification requirements for this work and take full responsibility for the mathematics. I used AI tools to assist with proof search, case analysis, drafting, review and Lean formalization. The unmodified Lean 4.33.1 kernel checked the classification \texttt{Sphere.classify} using only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.\par
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1.5pt}
+\setlength{\parskip}{0pt}
+\bibitem{editors} F. Alderliefste (coord.), \lit{https://github.com/KokunoYumeto/forgotten-open-questions/blob/567cdc41d105e38dda0eb9f6fa9c0b3f4c2dedcf/volume2/source/q01.tex\#L74-L82}{Forgotten open questions II}, question 1, pp.~3--4 (2026).
+\bibitem{smith} W. D. Smith, \lit{https://rangevoting.org/WarrenSmithPages/homepage/diophant.pdf\#page=3}{Pythagorean triples, rational angles, and space-filling simplices}, Theorem 2 (2003).
+\bibitem{wang} H. Wang, \lit{https://arxiv.org/abs/2312.01633}{Rational spherical triangles}, arXiv:2312.01633.
+\end{thebibliography}}
+\end{document}
+
