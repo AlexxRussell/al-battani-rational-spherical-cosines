@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+
+project:
+  name: Rational angles in the spherical law of cosines
+  description: Consider two signed latitudes strictly between the poles and a longitude difference
+    and spherical distance strictly between zero and π. When all four angles are rational multiples
+    of π, the spherical law of cosines holds exactly in two elementary families and twelve isolated
+    ordered cases. Either a latitude is zero or the longitude difference is a right angle.
+  authors:
+    - Alexander J. D. Russell
+  responsible_maintainers:
+    - Alexander J. D. Russell
+  license: MIT
+
+classification:
+  arxiv:
+    - math.MG
+    - math.NT
+  msc2020:
+    - 33B10
+    - 11R18
+
+sources:
+  - title: Rational angles in the spherical law of cosines
+    authors:
+      - Alexander J. D. Russell
+    id: https://doi.org/10.5281/zenodo.25677875
+    location: v1.0.0, Section 1, classification theorem and table
+    type: paper
+    relationship: formalizes
+    author_endorsement: participated
+    note: The equivalence lists every allowed tuple of signed latitudes, longitude difference
+      and angular distance in radians. It includes sufficiency of each entry.
+  - title: Forgotten open questions II
+    contributors:
+      - name: Floris Alderliefste
+        role: coordinator
+    id: https://github.com/KokunoYumeto/forgotten-open-questions/blob/567cdc41d105e38dda0eb9f6fa9c0b3f4c2dedcf/volume2/source/q01.tex#L74-L82
+    location: Question 1, pages 3 to 4
+    type: other
+    relationship: background
+    note: The modern question inspired by a computation of al-Battani.
+  - title: Pythagorean triples, rational angles, and space-filling simplices
+    authors:
+      - Warren D. Smith
+    id: https://rangevoting.org/WarrenSmithPages/homepage/diophant.pdf#page=3
+    location: Theorem 2 (2003)
+    type: paper
+    relationship: background
+    note: Earlier classification for the right spherical triangle cases. The formal proof handles
+      them independently.
+
+related_formalizations:
+  - id: https://github.com/AlexxRussell/al-battani-rational-spherical-cosines/tree/c4adbadc99012501e1f17f5a0584232ed73d4259/lean
+    relationship: builds-on
+    note: The three constituent modules Parity, Traces and Classification are used once. Spherical.lean
+      is a second presentation of the same proof. The conclusion is the archived frozen type.
+
+status:
+  scope: The equivalence lists every allowed tuple of signed latitudes, longitude difference and
+    angular distance in radians. It includes sufficiency of each entry.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: Sphere.rational_spherical_cosines
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: Assistance with proof search, computation, drafting and Lean formalization for
+        the original paper.
+    - method: agent
+      models:
+        - OpenAI GPT-6
+      tool_setup: Lean 4.37.1 module migration, Mathlib compatibility, comparison of statements
+        and build checks.
+  notes: Alexander J. D. Russell directed the work and takes responsibility for the mathematics
+    and formalization. The source archive records the original verification.
+
+fidelity:
+  divergences: The degree table is expanded as a disjunction using π. The count twelve follows
+    by counting the distinct sign and order choices in that disjunction. No rationality condition
+    on spherical area is imposed.
+
+review:
+  status: self-assessed
+  notes: The statements and proof sources were checked against the published release. The Solution
+    is built independently of the Challenge. No external human peer review of this port is claimed.
+
+alignment:
+  statements:
+    - source: Section 1, classification theorem
+      lean: Sphere.rational_spherical_cosines
+      module: Solution
+      status: proved
+      note: Both directions of the cosine law with two elementary families and the full signed
+        exception table.

@@ -1,7 +1,11 @@
-import Parity
-import Mathlib.NumberTheory.Niven
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
+module
+
+public import SphericalProofs.Parity
+public import Mathlib.NumberTheory.Niven
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 /-! Double-angle orbits of rational angles in the ring of real algebraic integers. -/
 noncomputable section

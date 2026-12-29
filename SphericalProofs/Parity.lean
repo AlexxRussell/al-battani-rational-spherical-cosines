@@ -1,8 +1,12 @@
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
-import Mathlib.Data.Fintype.Pigeonhole
+module
+
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Data.Fintype.Pigeonhole
+
+@[expose] public section
 
 /-!
 For a preperiodic point of x ↦ x² - 2 away from 0, ±2, a multiple of x²

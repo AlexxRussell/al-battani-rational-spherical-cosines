@@ -1,4 +1,8 @@
-import Traces
+module
+
+public import SphericalProofs.Traces
+
+@[expose] public section
 
 /-!
 All four quantities are rational multiples of π. The first two families in
