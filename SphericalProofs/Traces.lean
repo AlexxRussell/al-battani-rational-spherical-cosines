@@ -18,10 +18,10 @@ theorem proper (u : A) : (1 : A) ≠ 2 * u := by
   intro he
   have hu : IsIntegral ℤ (u : ℝ) := (mem_integralClosure_iff ℤ ℝ).mp u.property
   have h : (1 : ℝ) = 2 * (u : ℝ) := congrArg (fun z : A => (z : ℝ)) he
-  obtain ⟨m, hm⟩ := hu.exists_int_iff_exists_rat.mp
+  obtain ⟨m, hm⟩ := hu.mem_range_ratCast_iff.mp
     ⟨(1 : ℚ) / 2, by push_cast; linarith⟩
   have hi : (1 : ℤ) = 2 * m := by
-    rw [hm] at h
+    rw [← hm] at h
     exact_mod_cast h
   omega
 
